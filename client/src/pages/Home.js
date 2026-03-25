@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { getJobs } from '../services/api';
 import JobCard from '../components/JobCard';
 import { Link } from 'react-router-dom';
+import '../App.css';   // CSS Import
 
 const Home = () => {
   const [jobs, setJobs] = useState([]);
 
   useEffect(() => {
-    fetchJobs();
+    fetchJobs();   // call function when page loads
   }, []);
 
   const fetchJobs = async () => {
@@ -20,13 +21,22 @@ const Home = () => {
   };
 
   return (
-    <div>
-      <h1>Welcome to Job Board</h1>
-      <h2>Featured Jobs</h2>
-      {jobs.map((job) => (
-        <JobCard key={job._id} job={job} />
-      ))}
-      <Link to="/jobs">View All Jobs</Link>
+    <div className="container">
+
+      <h1 className="main-title">Welcome to Job Board</h1>
+
+      <h2 className="section-title">Featured Jobs</h2>
+
+      <div className="job-list">
+        {jobs.map((job) => (
+          <JobCard key={job._id} job={job} />
+        ))}
+      </div>
+
+      <Link to="/jobs" className="view-all-btn">
+        View All Jobs
+      </Link>
+
     </div>
   );
 };
